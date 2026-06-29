@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Memories 💖</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- PAGE -->
+<div class="page" id="gallery">
+
+  <h2>💖 Our Memories</h2>
+
+  <div class="gallery">
+
+    <div class="photo" onclick="openMem(0)">
+      <img src="photo1.jpeg" alt="">
+    </div>
+
+    <div class="photo" onclick="openMem(1)">
+      <img src="photo2.jpeg" alt="">
+    </div>
+
+    <div class="photo" onclick="openMem(2)">
+      <img src="photo3.jpeg" alt="">
+    </div>
+
+    <div class="photo" onclick="openMem(3)">
+      <img src="photo4.jpeg" alt="">
+    </div>
+
+    <div class="photo" onclick="openMem(4)">
+      <img src="photo5.jpeg" alt="">
+    </div>
+
+    <div class="photo" onclick="openMem(5)">
+      <img src="photo6.jpeg" alt="">
+    </div>
+
+  </div>
+  <div style="text-align:center; margin-top:20px;">
+    <button class="unlockBtn" onclick="goNextPage()">
+      Next Page ➜
+    </button>
+  </div>
+
+</div>
+
+<!-- DETAIL VIEW -->
+<div class="detail" id="detail">
+
+  <div class="detail-box">
+    <h2 id="title">Memory</h2>
+    <p id="desc">Description here...</p>
+
+    <button class="unlockBtn" onclick="nextMemory()">
+      Unlock Next Memory 🔓
+    </button>
+
+    <br>
+
+    <button onclick="closeMem()">⬅ Back</button>
+  </div>
+
+</div>
+
+<script>
+
+let memories = [
+{
+ title: "Your First Photo 💖",
+ desc: "First time I saw your photo... that moment stayed forever in my heart 💖"
+},
+{
+ title: "First Talk 📞",
+ desc: "That first conversation was the start of everything special 💫"
+},
+{
+ title: "Late Night Talks 🌙",
+ desc: "Raat bhar ki baatein... those memories hit different 💖"
+},
+{
+ title: "Funny Moment 😂",
+ desc: "Lost in streets, but found memories 💖"
+},
+{
+ title: "Care & Fights 💔❤️",
+ desc: "Even fights had care hidden inside 💖"
+},
+{
+ title: "Special Feeling 💖",
+ desc: "Hard to explain... but everything feels special with you ✨"
+}
+];
+
+let currentIndex = 0;
+
+function openMem(i){
+  currentIndex = i;
+
+  document.getElementById("gallery").style.display = "none";
+  document.getElementById("detail").style.display = "flex";
+
+  document.getElementById("title").innerText = memories[i].title;
+  document.getElementById("desc").innerText = memories[i].desc;
+}
+
+function nextMemory(){
+  currentIndex++;
+
+  if(currentIndex >= memories.length){
+    alert("💖 All memories unlocked!");
+    closeMem();
+    return;
+  }
+
+  document.getElementById("title").innerText = memories[currentIndex].title;
+  document.getElementById("desc").innerText = memories[currentIndex].desc;
+}
+
+function closeMem(){
+  document.getElementById("detail").style.display = "none";
+  document.getElementById("gallery").style.display = "flex";
+}
+function goNextPage(){
+  window.location.href = "together.html";
+}
+
+</script>
+
+</body>
+</html>

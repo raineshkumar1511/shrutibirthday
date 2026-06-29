@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Letter 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="floating"></div>
+
+<div class="container">
+
+  <!-- LEFT SIDE PHOTO -->
+  <div class="left">
+    <img src="herphoto.jpeg" alt="Her Photo">
+  </div>
+
+  <!-- RIGHT SIDE LETTER -->
+  <div class="right">
+
+    <h1>🎂 Happy Birthday 💖</h1>
+
+    <p id="letter"></p>
+    <br><br>
+
+    <button class="unlockBtn" onclick="goNextPage()">
+      Next ➜
+    </button>
+
+
+  </div>
+
+</div>
+
+<script>
+
+/* 💖 FLOATING EFFECT (HEARTS + DOLPHIN + BEAR + SPARKLES) */
+const emojis = ["💖","🐬","🧸","✨","💕","💗"];
+
+function createFloating(){
+  const el = document.createElement("div");
+
+  el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+  el.style.position = "absolute";
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.fontSize = (15 + Math.random() * 30) + "px";
+  el.style.bottom = "-50px";
+  el.style.opacity = "0.8";
+  el.style.animation = `floatUp ${3 + Math.random() * 5}s linear forwards`;
+
+  document.querySelector(".floating").appendChild(el);
+
+  setTimeout(() => {
+    el.remove();
+  }, 8000);
+}
+
+setInterval(createFloating, 300);
+
+
+/* ✍️ YOUR ORIGINAL FULL TEXT (UNCHANGED) */
+let text = `💖 Hey my dolphin 🐬✨
+
+Aapko dil se, jaan se aur har jagah se Happy Birthday 🎂 wish karta hoon 💕. Umeed karta hoon ki aap hamesha khush rahi hongi 😊 aur main bhi yahi chahta hoon ki aap hamesha smile karti raho ✨. Aaj is special birthday ke mauke par bas ek baat kehni thi ki aap hamesha khush rehna aur kabhi bhi khud ko akela feel mat karna 🥺💖, aapka ye carebear 🧸 hamesha aapke saath hai, always 💞.
+
+Main hamesha aapke saath rahunga 🌙✨, aapki ek awaaz par aa jaunga 📞💖 aur aapke liye duniya se bhi lad jaunga ⚔️💕. Bas aap hamesha khush rehna 😊 aur apna hamesha dhyan rakhna 💖.
+
+Mujhe message karna 📩 din ho ya raat 🌙☀️, koi fark nahi padta, mere liye meri first priority meri dolphin hi hai 🐬💖. Aur agar kabhi raat ko baat karni ho 🌙 aur main online na bhi hoon toh ye mat samajhna ki aap akeli ho 💔, mujhe call kar lena 📞 main turant aapke liye online aa jaunga 💻✨.
+
+Bas ek hi baat kehni hai 💖 chahe koi saath ho ya na ho, main hamesha aapke saath hoon 💞 always by your side 🐬✨. So it’s your birthday my dolphin 🐬💖, enjoy your day 🎉, khayo 🍰, piyo 🥤, party karo 🥳, cake cutting karo 🎂 aur gharwalon ke saath enjoy karo 💕. Aur hamesha aise hi smile karti raho 😊✨. Meri dolphin sabse alag hai 🐬💖, uske jaisa koi nahi hai aur na hi kabhi ho sakta hai ✨. Sach bolu toh main bahut happy hoon 😊 kyunki aap meri life me ho 💕. Aapka hona meri life ko ek alag hi meaning deta hai 🌸. Har din, har moment aur har yaad aapke saath aur bhi special lagti hai 💖. Main bas yahi chahta hoon ki aap hamesha khush raho 😊 aur hamesha aise hi apni smile se sab kuch roshan karti raho ✨.
+
+I love you my silent dolphin 🐬💖 and I will always love you 💕✨.
+
+Happy Birthday once again 🎂🎉  
+— From someone who cares about you a lot 💌`;
+
+let i = 0;
+
+function type(){
+  if(i < text.length){
+    document.getElementById("letter").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type, 25);
+  }
+}
+
+window.onload = type;
+function goNextPage(){
+  window.location.href = "apology.html";
+}
+
+
+</script>
+
+</body>
+</html>

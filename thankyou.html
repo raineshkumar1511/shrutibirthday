@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Thank You 💖</title>
+</head>
+
+<body style="margin:0; font-family:Arial; background:linear-gradient(135deg,#1a001f,#3a0a3c,#ff4ecd); color:white; display:flex; justify-content:center; align-items:center; height:100vh; text-align:center; overflow:hidden;">
+
+<div id="box" style="max-width:700px; padding:25px; background:rgba(255,255,255,0.08); border-radius:20px; box-shadow:0 0 20px rgba(255,255,255,0.2);">
+
+  <h1>💖 Thank You 💖</h1>
+
+  <p id="text"></p>
+
+  <h3 style="margin-top:20px;">
+    💙 Love you my silent dolphin 🐬💖<br>
+    Love you so much… and I always do in every universe ✨
+  </h3>
+
+  <button onclick="restart()" style="margin-top:20px; padding:10px 20px; border:none; border-radius:20px; background:#ff4ecd; color:white; cursor:pointer;">
+    Restart Website 🔁
+  </button>
+
+</div>
+
+<script>
+
+/* ✍️ TEXT */
+let msg = `Thank you meri website dekhne ke liye 😊✨
+
+Maine ye poori website sirf aapke liye banayi hai 💕
+Har page, har memory aur har moment sirf aapke smile ke liye 💖
+
+Aap hamesha khush raho, hamesha smile karti raho ✨🐬💖`;
+
+let i = 0;
+
+function typeText(){
+  if(i < msg.length){
+    document.getElementById("text").innerHTML += msg.charAt(i);
+    i++;
+    setTimeout(typeText, 30);
+  }
+}
+
+window.onload = typeText;
+
+/* 🔁 RESTART FUNCTION */
+function restart(){
+  window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

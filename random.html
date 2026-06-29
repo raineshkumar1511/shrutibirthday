@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Random Moments 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>💖 Random Memories</h1>
+
+<div class="grid">
+
+  <div class="box" onclick="openVideo('video1.mp4')">
+  <span>1 = Shruti moti ho gayi 😂</span>
+</div>
+  <div class="box" onclick="openVideo('video2.mp4')">
+  <span>2 = Shruti ko lift se dar lagta hai 😄</span>
+</div>
+  <div class="box" onclick="openVideo('video3.mp4')">
+  <span>3 = Shruti carpentry karte hue 🔨😄</span>
+</div>
+  <div class="box" onclick="openVideo('video4.mp4')">
+  <span>4 = Shruti ka pagalpan level 100 moment 🤯</span>
+</div>
+  <div class="box" onclick="openVideo('video5.mp4')">
+  <span>5 = Mujhse gussa hui thi, ab khud fas gayi pgl 😄</span>
+</div>
+  <div class="box" onclick="openVideo('video6.mp4')">
+  <span>6 = Mujhe gyaan dekar khud reels dekh rahi hai 😂</span>
+</div>
+<div style="text-align:center; margin-top:20px;">
+  <button class="unlockBtn" onclick="goBirthday()">
+    🎂 Go to Birthday Page ➜
+  </button>
+</div>
+
+<!-- VIDEO POPUP -->
+<div class="popup" id="popup">
+  <div class="videoBox">
+    <video id="videoPlayer" controls></video>
+    <br>
+    <button onclick="closeVideo()">Close ✖</button>
+  </div>
+</div>
+
+<script>
+function openVideo(src){
+  document.getElementById("popup").style.display = "flex";
+  document.getElementById("videoPlayer").src = src;
+}
+
+function closeVideo(){
+  document.getElementById("popup").style.display = "none";
+  document.getElementById("videoPlayer").pause();
+}
+function goBirthday(){
+  window.location.href = "birthday.html";
+}
+
+</script>
+
+</body>
+</html>
